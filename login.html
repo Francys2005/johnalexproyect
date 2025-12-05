@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - JohnAlexDecor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #F58E27 0%, #e67e0d 100%);
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+        }
+
+
+        .auth-header {
+            background: linear-gradient(135deg, #F58E27 0%, #e67e0d 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .auth-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .auth-header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .tab-content {
+            padding: 20px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group-text {
+            background-color: #F58E27;
+            border: 0;
+            color: white;
+        }
+
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus {
+            border-color: #F58E27;
+            box-shadow: 0 0 0 0.2rem rgba(245, 142, 39, 0.25);
+        }
+
+        .btn-auth {
+            background-color: #F58E27;
+            border: 0;
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 5px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-auth:hover {
+            background-color: #e67e0d;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 142, 39, 0.4);
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid #F58E27;
+        }
+
+        .nav-tabs .nav-link {
+            color: #666;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #F58E27;
+            border-bottom-color: #F58E27;
+            background: transparent;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: #F58E27;
+        }
+
+        .form-text {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .text-center a {
+            color: #F58E27;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .text-center a:hover {
+            text-decoration: underline;
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-section h3 {
+            color: #F58E27;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .info-section p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .logo-info {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .logo-info img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        .alert {
+            border-radius: 5px;
+            border: 0;
+        }
+
+        @media (max-width: 768px) {
+            .auth-card .row {
+                min-height: auto;
+            }
+
+            .info-section {
+                display: none;
+            }
+
+            .tab-content {
+                padding: 30px 20px;
+            }
+
+            .auth-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .input-icon {
+            cursor: pointer;
+        }
+
+        .form-text-helper {
+            font-size: 0.8rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><i class="bi bi-door-right"></i> JohnAlexDecor</h1>
+                <p>Sistema de Autenticación</p>
+            </div>
+
+            <div class="row g-0">
+                <div class="col-md-8">
+                    <div class="tab-content">
+                        <!-- Alerta de notificación -->
+                        <div id="alertaContainer"></div>
+
+                        <!-- Tabs -->
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab">
+                                    <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="registro-tab" data-bs-toggle="tab" data-bs-target="#registro" type="button" role="tab">
+                                    <i class="bi bi-person-plus"></i> Registrarse
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- LOGIN TAB -->
+                        <div class="tab-pane fade show active" id="login" role="tabpanel">
+                            <form id="formLogin" class="mt-2">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">Usuario</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                        <input type="text" class="form-control" id="loginUsuario" placeholder="Ingresa tu usuario" required>
+                                    </div>
+                                    <small class="form-text-helper">Usuario de administrador: <strong>admin</strong></small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">Contraseña</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                        <input type="password" class="form-control" id="loginContraseña" placeholder="Ingresa tu contraseña" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword1">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    <small class="form-text-helper">Contraseña de administrador: <strong>admin123</strong></small>
+                                </div>
+                                <button type="submit" class="btn btn-auth mt-2">
+                                    <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- REGISTRO TAB -->
+                        <div class="tab-pane fade" id="registro" role="tabpanel">
+                            <form id="formRegistro" class="mt-2">
+                                <div class="row g-2">
+                                    <div class="col-md-6 form-group">
+                                        <label class="form-label fw-bold">Nombres</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                            <input type="text" class="form-control" id="regNombres" placeholder="Tus nombres" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label class="form-label fw-bold">Apellidos</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                                            <input type="text" class="form-control" id="regApellidos" placeholder="Tus apellidos" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-md-6 form-group">
+                                        <label class="form-label fw-bold">Usuario</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-at"></i></span>
+                                            <input type="text" class="form-control" id="regUsuario" placeholder="Elige un usuario" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label class="form-label fw-bold">Correo</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                                            <input type="email" class="form-control" id="regCorreo" placeholder="tu@correo.com" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-md-6 form-group">
+                                        <label class="form-label fw-bold">Fecha de Nacimiento</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-calendar-fill"></i></span>
+                                            <input type="date" class="form-control" id="regFecha" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label class="form-label fw-bold">Teléfono</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                                            <input type="tel" class="form-control" id="regTelefono" placeholder="3001234567" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">Dirección</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-house-fill"></i></span>
+                                        <input type="text" class="form-control" id="regDireccion" placeholder="Tu dirección" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">Contraseña</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                        <input type="password" class="form-control" id="regContraseña" placeholder="Mínimo 6 caracteres" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword2">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-auth mt-2">
+                                    <i class="bi bi-person-plus"></i> Crear Cuenta
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFO SECTION -->
+                <div class="col-md-4">
+                    <div class="info-section">
+                        <h3>JohnAlexDecor</h3>
+                        <p>
+                            Bienvenido a nuestro sistema de gestión de muebles modernos. 
+                            Aquí puedes crear tu cuenta y acceder a nuestros servicios.
+                        </p>
+                        <hr>
+                        <p>
+                            <strong>Inicia sesión</strong> si ya tienes una cuenta, o 
+                            <strong>regístrate</strong> para crear una nueva.
+                        </p>
+                        <p style="margin-top: 30px; font-size: 0.9rem; color: #999;">
+                            "Muebles que transforman espacios, crean hogares."
+                        </p>
+                        <div class="logo-info">
+                            <img src="./imagenes/logo-casa.png" alt="logo" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./auth.js"></script>
+    <script>
+        // Mostrar/ocultar contraseña
+        document.getElementById('togglePassword1').addEventListener('click', function() {
+            const input = document.getElementById('loginContraseña');
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        });
+
+        document.getElementById('togglePassword2').addEventListener('click', function() {
+            const input = document.getElementById('regContraseña');
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        });
+
+        // Manejo de Login
+        document.getElementById('formLogin').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const usuario = document.getElementById('loginUsuario').value.trim();
+            const contraseña = document.getElementById('loginContraseña').value.trim();
+
+            if (!usuario || !contraseña) {
+                mostrarAlerta('Por favor completa todos los campos', 'warning');
+                return;
+            }
+
+            const resultado = auth.login(usuario, contraseña);
+
+            if (resultado.success) {
+                mostrarAlerta('¡Bienvenido ' + resultado.usuario.nombre + '!', 'success');
+                setTimeout(() => {
+                    window.location.href = './dashboard.html';
+                }, 1500);
+            } else {
+                mostrarAlerta(resultado.message, 'danger');
+            }
+        });
+
+        // Manejo de Registro
+        document.getElementById('formRegistro').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombres = document.getElementById('regNombres').value.trim();
+            const apellidos = document.getElementById('regApellidos').value.trim();
+            const usuario = document.getElementById('regUsuario').value.trim();
+            const correo = document.getElementById('regCorreo').value.trim();
+            const telefono = document.getElementById('regTelefono').value.trim();
+            const direccion = document.getElementById('regDireccion').value.trim();
+            const contraseña = document.getElementById('regContraseña').value.trim();
+
+            // Validaciones
+            if (!nombres || !apellidos || !usuario || !correo || !telefono || !direccion || !contraseña) {
+                mostrarAlerta('Por favor completa todos los campos', 'warning');
+                return;
+            }
+
+            if (contraseña.length < 6) {
+                mostrarAlerta('La contraseña debe tener mínimo 6 caracteres', 'warning');
+                return;
+            }
+
+            if (!correo.includes('@')) {
+                mostrarAlerta('Por favor ingresa un correo válido', 'warning');
+                return;
+            }
+
+            const datosRegistro = {
+                nombre: nombres + ' ' + apellidos,
+                email: correo,
+                username: usuario,
+                password: contraseña,
+                telefono,
+                direccion
+            };
+
+            const resultado = auth.registrar(datosRegistro);
+
+            if (resultado.success) {
+                mostrarAlerta(resultado.message, 'success');
+                // Limpiar formulario
+                document.getElementById('formRegistro').reset();
+                // Cambiar a tab de login
+                setTimeout(() => {
+                    document.getElementById('login-tab').click();
+                }, 1500);
+            } else {
+                mostrarAlerta(resultado.message, 'danger');
+            }
+        });
+
+        // Función para mostrar alertas
+        function mostrarAlerta(mensaje, tipo) {
+            const alertaHTML = `
+                <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
+                    <i class="bi bi-${tipo === 'success' ? 'check-circle' : tipo === 'warning' ? 'exclamation-triangle' : 'exclamation-circle'}"></i>
+                    ${mensaje}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            const container = document.getElementById('alertaContainer');
+            container.innerHTML = alertaHTML;
+        }
+    </script>
+</body>
+</html>

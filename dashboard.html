@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrativo - JohnAlexDecor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./estilos.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #F58E27 0%, #e67e0d 100%);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            left: 0;
+            top: 0;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: white;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 20px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: #F58E27;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-logout {
+            background-color: #dc3545;
+            border: 0;
+            padding: 8px 15px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #c82333;
+        }
+
+        .card {
+            border: 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #F58E27 0%, #e67e0d 100%);
+            color: white;
+            border: 0;
+            border-radius: 8px 8px 0 0;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #F58E27;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-card p {
+            color: #666;
+            margin: 0;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: #F58E27;
+        }
+
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #F58E27;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #F58E27;
+            box-shadow: 0 0 0 0.2rem rgba(245, 142, 39, 0.25);
+        }
+
+        .btn-primary-custom {
+            background-color: #F58E27;
+            border: 0;
+            color: white;
+            font-weight: bold;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #e67e0d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 142, 39, 0.4);
+        }
+
+        .btn-danger-custom {
+            background-color: #dc3545;
+            border: 0;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-danger-custom:hover {
+            background-color: #c82333;
+        }
+
+        .btn-edit-custom {
+            background-color: #007bff;
+            border: 0;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+
+        .btn-edit-custom:hover {
+            background-color: #0056b3;
+        }
+
+        .products-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .products-table table {
+            margin: 0;
+        }
+
+        .products-table th {
+            background: linear-gradient(135deg, #F58E27 0%, #e67e0d 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .products-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .products-table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .badge-custom {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .section-hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#" onclick="mostrarSeccion('inicio')">
+                    <i class="bi bi-house"></i> Inicio
+                </a>
+                <a class="nav-link" id="menu-productos" href="#" onclick="mostrarSeccion('productos')">
+                    <i class="bi bi-box"></i> Gestionar Productos
+                </a>
+                <a class="nav-link" id="menu-pedidos" href="#" onclick="mostrarSeccion('pedidos')">
+                    <i class="bi bi-receipt"></i> Gestión de Pedidos
+                </a>
+                <a class="nav-link" id="menu-usuarios" href="#" onclick="mostrarSeccion('usuarios')">
+                    <i class="bi bi-people"></i> Usuarios
+                </a>
+                <hr style="background-color: rgba(255,255,255,0.3);">
+                <a class="nav-link" href="#" onclick="cerrarSesion()">
+                    <i class="bi bi-door-left"></i> Cerrar Sesión
+                </a>
+            </nav>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- TOPBAR -->
+            <div class="topbar">
+                <h1 style="color: #F58E27; margin: 0;"><i class="bi bi-briefcase"></i> JohnAlexDecor Admin</h1>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <div id="userNameDisplay"></div>
+                    <button class="btn-logout" onclick="cerrarSesion()">
+                        <i class="bi bi-box-arrow-right"></i> Salir
+                    </button>
+                </div>
+            </div>
+
+            <!-- INICIO SECTION -->
+            <div id="seccion-inicio" class="section-content">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-box2"></i></div>
+                        <h3 id="totalProductos">0</h3>
+                        <p>Productos Totales</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-people"></i></div>
+                        <h3 id="totalUsuarios">0</h3>
+                        <p>Usuarios Registrados</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-receipt"></i></div>
+                        <h3 id="stat-pedidos-total">0</h3>
+                        <p>Pedidos Totales</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="bi bi-currency-dollar"></i></div>
+                        <h3 id="stat-ingresos-pedidos">$0</h3>
+                        <p>Ingresos Totales</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <i class="bi bi-info-circle"></i> Información del Sistema
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Bienvenido al panel administrativo de JohnAlexDecor</strong></p>
+                        <p>Desde aquí puedes gestionar todos los productos, usuarios y contenido de tu tienda.</p>
+                        <hr>
+                        <h5>Opciones disponibles:</h5>
+                        <ul>
+                            <li><strong>Gestionar Productos:</strong> Añade, edita o elimina productos del catálogo</li>
+                            <li><strong>Usuarios:</strong> Visualiza todos los usuarios registrados en el sistema</li>
+                            <li><strong>Contraseñas:</strong> Admin | admin123</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTOS SECTION -->
+            <div id="seccion-productos" class="section-content section-hidden">
+                <!-- Formulario de añadir producto -->
+                <div class="form-section">
+                    <h3>Añadir Nuevo Producto</h3>
+                    <form id="formProducto">
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label class="form-label">Nombre del Producto</label>
+                                <input type="text" class="form-control" id="prodNombre" placeholder="Ej: Cama King Size" required>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label class="form-label">Categoría</label>
+                                <select class="form-select" id="prodCategoria" required>
+                                    <option value="">Selecciona una categoría</option>
+                                    <option value="Camas">Base camas</option>
+                                    <option value="Comedores">Comedores</option>
+                                    <option value="Espaldares">Espaldares</option>
+                                    <option value="Tocadores">Tocadores</option>
+                                    <option value="Solteron">Solteron</option>
+                                    <option value="Alcobas">Alcobas</option>
+                                    <option value="TV">Muebles para televisor</option>
+                                    <option value="Escritorios">Escritorios</option>
+                                    <option value="Colchones">Colchones</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label class="form-label">Precio</label>
+                                <input type="number" class="form-control" id="prodPrecio" placeholder="0.00" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label class="form-label">Stock</label>
+                                <input type="number" class="form-control" id="prodStock" placeholder="0" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" id="prodDescripcion" rows="3" placeholder="Describe el producto..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary-custom">
+                            <i class="bi bi-plus-circle"></i> Añadir Producto
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Tabla de productos -->
+                <div class="products-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productosTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No hay productos aún</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PEDIDOS SECTION -->
+            <div id="seccion-pedidos" class="section-content section-hidden">
+                <h3 style="color: #1C0345; margin-bottom: 20px;">
+                    <i class="bi bi-receipt"></i> Gestión de Pedidos
+                </h3>
+
+                <!-- Controles de filtro y búsqueda -->
+                <div class="card" style="margin-bottom: 20px; border: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-search"></i> Buscar Pedido</label>
+                                    <input type="text" class="form-control" id="buscar-pedido" placeholder="Busca por ID, cliente o ciudad...">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="bi bi-funnel"></i> Filtrar por Estado</label>
+                                    <select class="form-select" id="filtro-estado-pedido">
+                                        <option value="">Todos los estados</option>
+                                        <option value="Pendiente de confirmación">Pendiente de confirmación</option>
+                                        <option value="En preparación">En preparación</option>
+                                        <option value="Enviado">Enviado</option>
+                                        <option value="Entregado">Entregado</option>
+                                        <option value="Completado">Completado</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top: 10px;">
+                            <div class="col-12">
+                                <button class="btn btn-success" id="btn-exportar-pedidos" style="margin-right: 10px;">
+                                    <i class="bi bi-download"></i> Exportar a CSV
+                                </button>
+                                <button class="btn btn-secondary" onclick="location.reload()">
+                                    <i class="bi bi-arrow-clockwise"></i> Actualizar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de pedidos -->
+                <div class="products-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID Pedido</th>
+                                <th>Cliente</th>
+                                <th>Total</th>
+                                <th>Fecha</th>
+                                <th>Método Pago</th>
+                                <th>Ciudad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-pedidos">
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">Cargando pedidos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            
+            <div id="seccion-usuarios" class="section-content section-hidden">
+                <div class="products-table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Nombre Completo</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Rol</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usuariosTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Cargando usuarios...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para editar producto -->
+    <div class="modal fade" id="modalEditProducto" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background: linear-gradient(135deg, #F58E27 0%, #e67e0d 100%); color: white;">
+                    <h5 class="modal-title">Editar Producto</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEditProducto">
+                        <input type="hidden" id="editProdId">
+                        <div class="form-group">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="editProdNombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Precio</label>
+                            <input type="number" class="form-control" id="editProdPrecio" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Stock</label>
+                            <input type="number" class="form-control" id="editProdStock" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="guardarEdicionProducto()" style="background-color: #F58E27; border: 0;">
+                        Guardar Cambios
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para ver detalles de pedido -->
+    <div class="modal fade" id="modalDetallesPedido" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background: linear-gradient(135deg, #F58E27 0%, #e67e0d 100%); color: white;">
+                    <h5 class="modal-title"><i class="bi bi-receipt"></i> Detalles del Pedido</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="detalles-pedido-content">
+                    <!-- Contenido dinámico -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./auth.js"></script>
+    <script src="./gestion-pedidos.js"></script>
+    <script>
+        // Verificar autenticación y permisos
+        window.addEventListener('load', function() {
+            const sesion = auth.getSesionActiva();
+            
+            if (!sesion) {
+                window.location.href = './login.html';
+                return;
+            }
+
+            // Permitir tanto admin como client
+            if (sesion.rol !== 'admin' && sesion.rol !== 'client') {
+                Swal.fire({
+                    title: 'Acceso Denegado',
+                    text: 'No tienes permisos para acceder a este panel',
+                    icon: 'error'
+                }).then(() => {
+                    window.location.href = './index.html';
+                });
+                return;
+            }
+
+            // Mostrar información del usuario
+            const iniciales = (sesion.nombres || sesion.nombre).charAt(0) + ((sesion.apellidos || '').charAt(0) || '');
+            document.getElementById('userAvatar').textContent = iniciales.toUpperCase();
+            const tipoUsuario = sesion.rol === 'admin' ? 'Administrador' : 'Cliente';
+            document.getElementById('userNameDisplay').innerHTML = `<span><strong>${sesion.nombres || sesion.nombre}</strong><br><small class="text-muted">${tipoUsuario}</small></span>`;
+
+            // Actualizar título del dashboard
+            if (sesion.rol === 'admin') {
+                document.querySelector('h1').innerHTML = '<i class="bi bi-briefcase"></i> JohnAlexDecor Admin';
+            } else {
+                document.querySelector('h1').innerHTML = '<i class="bi bi-person-circle"></i> Mi Cuenta - JohnAlexDecor';
+            }
+
+            // Mostrar/ocultar elementos según el rol
+            mostrarMenuPorRol(sesion.rol);
+
+            // Cargar estadísticas y datos iniciales
+            setTimeout(() => {
+                if (sesion.rol === 'admin') {
+                    cargarProductos();
+                    cargarUsuarios();
+                    // Cargar pedidos iniciales para admin
+                    if (typeof gestionPedidos !== 'undefined') {
+                        gestionPedidos.cargarPedidosAdmin();
+                        gestionPedidos.actualizarEstadisticas();
+                    }
+                } else {
+                    // Cargar pedidos del cliente inicialmente
+                    if (typeof gestionPedidos !== 'undefined') {
+                        gestionPedidos.cargarPedidosCliente();
+                        gestionPedidos.actualizarEstadisticasCliente();
+                    }
+                }
+                actualizarEstadisticas();
+            }, 100);
+        });
+
+        // Mostrar menú según el rol del usuario
+        function mostrarMenuPorRol(rol) {
+            const menuProductos = document.getElementById('menu-productos');
+            const menuUsuarios = document.getElementById('menu-usuarios');
+            const menuPedidos = document.getElementById('menu-pedidos');
+            
+            if (rol === 'admin') {
+                // Admin puede ver todo
+                if (menuProductos) menuProductos.style.display = 'block';
+                if (menuUsuarios) menuUsuarios.style.display = 'block';
+                if (menuPedidos) {
+                    menuPedidos.innerHTML = '<i class="bi bi-receipt"></i> Gestión de Pedidos';
+                }
+            } else {
+                // Cliente solo puede ver sus pedidos
+                if (menuProductos) menuProductos.style.display = 'none';
+                if (menuUsuarios) menuUsuarios.style.display = 'none';
+                if (menuPedidos) {
+                    menuPedidos.innerHTML = '<i class="bi bi-clipboard-check"></i> Mis Pedidos';
+                }
+            }
+        }
+
+        // Cambiar de sección
+        function mostrarSeccion(seccion) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section-content').forEach(s => {
+                s.classList.add('section-hidden');
+            });
+
+            // Actualizar navegación
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Mostrar sección seleccionada
+            document.getElementById('seccion-' + seccion).classList.remove('section-hidden');
+            event.target.closest('.nav-link').classList.add('active');
+
+            // Cargar datos específicos de la sección
+            const sesion = auth.getSesionActiva();
+            if (seccion === 'pedidos') {
+                if (sesion && sesion.rol === 'admin') {
+                    gestionPedidos.cargarPedidosAdmin();
+                    gestionPedidos.actualizarEstadisticas();
+                } else {
+                    gestionPedidos.cargarPedidosCliente();
+                    gestionPedidos.actualizarEstadisticasCliente();
+                }
+            }
+        }
+
+        // Actualizar estadísticas
+        function actualizarEstadisticas() {
+            const sesion = auth.getSesionActiva();
+            const productos = auth.obtenerProductos();
+            const usuarios = auth.obtenerUsuarios();
+
+            if (sesion && sesion.rol === 'admin') {
+                document.getElementById('totalProductos').textContent = productos.length;
+                document.getElementById('totalUsuarios').textContent = usuarios.length;
+            }
+            
+            // Actualizar estadísticas de pedidos
+            gestionPedidos.actualizarEstadisticas();
+        }
+
+        // Formulario de producto
+        document.getElementById('formProducto').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('prodNombre').value.trim();
+            const categoria = document.getElementById('prodCategoria').value;
+            const precio = parseFloat(document.getElementById('prodPrecio').value);
+            const stock = parseInt(document.getElementById('prodStock').value);
+            const descripcion = document.getElementById('prodDescripcion').value.trim();
+
+            if (!nombre || !categoria || !precio || !stock) {
+                Swal.fire('Error', 'Por favor completa todos los campos requeridos', 'error');
+                return;
+            }
+
+            const resultado = auth.agregarProducto({
+                nombre,
+                categoria,
+                precio,
+                stock,
+                descripcion
+            });
+
+            if (resultado.success) {
+                Swal.fire('Éxito', 'Producto añadido correctamente', 'success');
+                this.reset();
+                cargarProductos();
+                actualizarEstadisticas();
+            }
+        });
+
+        // Cargar productos en tabla
+        function cargarProductos() {
+            const productos = auth.obtenerProductos();
+            const tbody = document.getElementById('productosTableBody');
+
+            if (productos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No hay productos aún</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = productos.map(p => `
+                <tr>
+                    <td><strong>${p.nombre}</strong></td>
+                    <td>${p.categoria}</td>
+                    <td>$${p.precio.toFixed(2)}</td>
+                    <td>
+                        <span class="badge-custom" style="background-color: ${p.stock > 0 ? '#28a745' : '#dc3545'}; color: white;">
+                            ${p.stock}
+                        </span>
+                    </td>
+                    <td><small>${p.fechaCreacion}</small></td>
+                    <td>
+                        <button class="btn-edit-custom" onclick="abrirEdicion(${p.id})">
+                            <i class="bi bi-pencil"></i> Editar
+                        </button>
+                        <button class="btn-danger-custom" onclick="eliminarProducto(${p.id})">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Editar producto
+        function abrirEdicion(id) {
+            const productos = auth.obtenerProductos();
+            const producto = productos.find(p => p.id === id);
+
+            if (producto) {
+                document.getElementById('editProdId').value = id;
+                document.getElementById('editProdNombre').value = producto.nombre;
+                document.getElementById('editProdPrecio').value = producto.precio;
+                document.getElementById('editProdStock').value = producto.stock;
+
+                const modal = new bootstrap.Modal(document.getElementById('modalEditProducto'));
+                modal.show();
+            }
+        }
+
+        function guardarEdicionProducto() {
+            const id = parseInt(document.getElementById('editProdId').value);
+            const nombre = document.getElementById('editProdNombre').value.trim();
+            const precio = parseFloat(document.getElementById('editProdPrecio').value);
+            const stock = parseInt(document.getElementById('editProdStock').value);
+
+            const resultado = auth.actualizarProducto(id, { nombre, precio, stock });
+
+            if (resultado.success) {
+                Swal.fire('Éxito', 'Producto actualizado correctamente', 'success');
+                bootstrap.Modal.getInstance(document.getElementById('modalEditProducto')).hide();
+                cargarProductos();
+                actualizarEstadisticas();
+            }
+        }
+
+        // Eliminar producto
+        function eliminarProducto(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: 'Esta acción no se puede deshacer',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#F58E27',
+                cancelButtonColor: '#dc3545',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const resultado = auth.eliminarProducto(id);
+                    if (resultado.success) {
+                        Swal.fire('Eliminado', 'Producto eliminado correctamente', 'success');
+                        cargarProductos();
+                        actualizarEstadisticas();
+                    }
+                }
+            });
+        }
+
+        // Cargar usuarios
+        function cargarUsuarios() {
+            const usuarios = auth.obtenerUsuarios();
+            const tbody = document.getElementById('usuariosTableBody');
+
+            tbody.innerHTML = usuarios.map(u => `
+                <tr>
+                    <td>${u.id}</td>
+                    <td><strong>${u.usuario}</strong></td>
+                    <td>${u.nombres} ${u.apellidos}</td>
+                    <td>${u.correo}</td>
+                    <td>${u.telefono}</td>
+                    <td>
+                        <span class="badge-custom" style="background-color: ${u.rol === 'admin' ? '#FF6B6B' : '#4ECDC4'}; color: white;">
+                            ${u.rol === 'admin' ? 'Administrador' : 'Usuario'}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Cerrar sesión
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Cerrar sesión?',
+                text: 'Serás redirigido a la página de login',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    auth.logout();
+                    window.location.href = './login.html';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
